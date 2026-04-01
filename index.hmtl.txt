@@ -1,0 +1,375 @@
+Idk
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GN Math Games - Play & Learn</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        :root {
+            --bg: #0a0a2a;
+            --accent: #00ffcc;
+            --card: #1a1a4a;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            background: linear-gradient(135deg, #0a0a2a, #1a0033);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 0 0 10px var(--accent);
+            color: var(--accent);
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .search-bar {
+            margin: 20px auto;
+            max-width: 600px;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 3px solid var(--accent);
+            background: #000;
+            color: white;
+            border-radius: 0;
+            box-shadow: 0 0 15px var(--accent);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px;
+        }
+        
+        button.filter-btn {
+            background: var(--card);
+            border: 3px solid var(--accent);
+            color: white;
+            padding: 10px 20px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        button.filter-btn.active, button.filter-btn:hover {
+            background: var(--accent);
+            color: #000;
+            transform: scale(1.05);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .game-card {
+            background: var(--card);
+            border: 4px solid var(--accent);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 0 30px var(--accent);
+        }
+        
+        .game-thumb {
+            height: 180px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border-bottom: 4px solid var(--accent);
+            position: relative;
+        }
+        
+        .game-thumb::after {
+            content: '▶';
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        
+        .game-card:hover .game-thumb::after {
+            opacity: 1;
+        }
+        
+        .game-info {
+            padding: 15px;
+        }
+        
+        .game-title {
+            font-size: 1.1rem;
+            margin: 0 0 8px 0;
+        }
+        
+        .game-desc {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            line-height: 1.4;
+        }
+        
+        .play-btn {
+            margin-top: 12px;
+            padding: 12px 30px;
+            background: #000;
+            color: var(--accent);
+            border: 3px solid var(--accent);
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .play-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+        
+        footer {
+            padding: 30px;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+        
+        .category-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff00aa;
+            color: white;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GN MATH GAMES</h1>
+        <p class="subtitle">Unblocked • Fun • Math-Powered • Perfect for School</p>
+    </header>
+
+    <input type="text" id="search" class="search-bar" placeholder="Search games (e.g. addition, 2048, fractions)...">
+
+    <div class="filters">
+        <button class="filter-btn active" data-category="all">All Games</button>
+        <button class="filter-btn" data-category="arithmetic">Arithmetic</button>
+        <button class="filter-btn" data-category="algebra">Algebra</button>
+        <button class="filter-btn" data-category="geometry">Geometry</button>
+        <button class="filter-btn" data-category="puzzle">Number Puzzles</button>
+        <button class="filter-btn" data-category="fun">Math Fun</button>
+    </div>
+
+    <div class="games-grid" id="gamesGrid">
+        <!-- Games populated by JavaScript -->
+    </div>
+
+    <footer>
+        GN Math Games • Made for fun & learning • No downloads • Works on Chromebooks & school devices
+    </footer>
+
+    <script>
+        const games = [
+            {
+                title: "2048",
+                desc: "Slide tiles to merge numbers and reach 2048!",
+                category: "puzzle",
+                emoji: "🔢",
+                url: "https://play2048.co/"
+            },
+            {
+                title: "Math Slither",
+                desc: "Eat numbers while solving math facts!",
+                category: "arithmetic",
+                emoji: "🐍",
+                url: "https://www.mathgames.com/play/math-slither.html"
+            },
+            {
+                title: "Penguin Jump Multiplication",
+                desc: "Jump on platforms by solving multiplication problems.",
+                category: "arithmetic",
+                emoji: "🐧",
+                url: "https://www.mathgametime.com/games/penguin-jump-multiplication-game"
+            },
+            {
+                title: "Alien Addition",
+                desc: "Defend Earth by solving addition facts quickly.",
+                category: "arithmetic",
+                emoji: "👽",
+                url: "https://www.coolmathgames.com/0-alien-addition"
+            },
+            {
+                title: "Dirt Bike Fractions",
+                desc: "Race your dirt bike while learning fractions.",
+                category: "arithmetic",
+                emoji: "🏍️",
+                url: "https://www.coolmathgames.com/0-dirt-bike-fractions"
+            },
+            {
+                title: "Master of Numbers",
+                desc: "Merge and combine numbers in this addictive puzzle.",
+                category: "puzzle",
+                emoji: "🧠",
+                url: "https://www.crazygames.com/game/master-of-numbers-qmz"
+            },
+            {
+                title: "Math vs Monsters",
+                desc: "Solve equations to defeat the monsters!",
+                category: "arithmetic",
+                emoji: "🧟",
+                url: "https://www.mathgames.com/play/mathvsmonsters.html"
+            },
+            {
+                title: "Place Value Party",
+                desc: "Fun place value practice with balloons and prizes.",
+                category: "arithmetic",
+                emoji: "🎈",
+                url: "https://www.mathplayground.com/place-value-party.html"
+            },
+            {
+                title: "Otter Rush Exponents",
+                desc: "Race otters while mastering exponents.",
+                category: "algebra",
+                emoji: "🦦",
+                url: "https://www.mathgametime.com/games/otter-rush-exponents-game"
+            },
+            {
+                title: "Hungry Puppies Decimals",
+                desc: "Feed the puppies by calculating decimals.",
+                category: "arithmetic",
+                emoji: "🐶",
+                url: "https://www.mathgametime.com/games/hungry-puppies-decimals"
+            },
+            {
+                title: "Merge the Numbers",
+                desc: "Combine numbers to create bigger ones.",
+                category: "puzzle",
+                emoji: "➕",
+                url: "https://poki.com/en/g/merge-the-numbers"
+            },
+            {
+                title: "Grand Prix Multiplication",
+                desc: "Race cars by answering multiplication questions.",
+                category: "arithmetic",
+                emoji: "🏎️",
+                url: "https://www.coolmathgames.com/0-grand-prix-multiplication"
+            },
+            {
+                title: "Sum Blocks",
+                desc: "Build and balance number blocks.",
+                category: "puzzle",
+                emoji: "🧱",
+                url: "https://www.mathplayground.com/sum-blocks.html"
+            },
+            {
+                title: "Math Agar",
+                desc: "Eat smaller numbers to grow bigger (Agar-style).",
+                category: "fun",
+                emoji: "🦠",
+                url: "https://www.mathgames.com/play/mathagar.html"
+            },
+            {
+                title: "Bingo Fractions",
+                desc: "Mark fractions on your bingo card.",
+                category: "arithmetic",
+                emoji: "🎟️",
+                url: "https://www.mathplayground.com/bingo-fractions.html"
+            }
+        ];
+
+        function renderGames(filteredGames) {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+            
+            filteredGames.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-thumb">
+                        <span style="font-size: 5rem;">${game.emoji}</span>
+                        <div class="category-tag">${game.category}</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.title}</h3>
+                        <p class="game-desc">${game.desc}</p>
+                        <button class="play-btn" onclick="window.open('${game.url}', '_blank')">PLAY NOW</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Search functionality
+        document.getElementById('search').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = games.filter(game => 
+                game.title.toLowerCase().includes(term) || 
+                game.desc.toLowerCase().includes(term)
+            );
+            renderGames(filtered);
+        });
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                let filtered = games;
+                
+                if (category !== 'all') {
+                    filtered = games.filter(game => game.category === category);
+                }
+                
+                renderGames(filtered);
+            });
+        });
+
+        // Initial render
+        renderGames(games);
+
+        // Keyboard shortcut: Press '/' to focus search
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.getElementById('search') !== document.activeElement) {
+                e.preventDefault();
+                document.getElementById('search').focus();
+            }
+        });
+    </script>
+</body>
+</html>
